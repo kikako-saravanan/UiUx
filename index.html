@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>14-Week UX/UI Roadmap | Beginner to Job-Ready</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2D1B69;
+            --secondary: #E84855;
+            --accent: #F9DC5C;
+            --dark: #1A1423;
+            --light: #F8F4E8;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --card-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            background: var(--gradient);
+            color: white;
+            padding: 120px 20px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            50% {
+                transform: translate(-50px, 50px) rotate(180deg);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 700px;
+            animation: slideDown 0.8s ease-out 0.2s backwards;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+            animation: slideDown 0.8s ease-out 0.4s backwards;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            font-family: 'Playfair Display', serif;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            padding: 80px 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .week-grid {
+            display: grid;
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .week-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s ease;
+            border-left: 6px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .week-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: var(--gradient);
+            opacity: 0.05;
+            border-radius: 50%;
+            transform: translate(50%, -50%);
+            transition: all 0.4s ease;
+        }
+
+        .week-card:hover::before {
+            transform: translate(30%, -30%) scale(1.2);
+            opacity: 0.1;
+        }
+
+        .week-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+        }
+
+        .week-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .week-number {
+            background: var(--gradient);
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            padding: 15px 25px;
+            border-radius: 16px;
+            min-width: 120px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .week-info {
+            flex: 1;
+        }
+
+        .week-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .week-goal {
+            color: #666;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .week-section {
+            margin: 30px 0;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            padding: 8px 16px;
+            background: rgba(45, 27, 105, 0.1);
+            border-radius: 8px;
+        }
+
+        .content-list {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .content-list li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .content-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .content-list a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .content-list a:hover {
+            color: var(--secondary);
+            border-bottom-color: var(--secondary);
+            transform: translateX(5px);
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #FFF4E6 0%, #FFE5E5 100%);
+            border-left: 4px solid var(--secondary);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .highlight-box h4 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .resources-section {
+            background: var(--primary);
+            color: white;
+            padding: 80px 20px;
+            margin-top: 80px;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .resource-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .resource-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .resource-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+
+        .resource-card ul {
+            list-style: none;
+        }
+
+        .resource-card li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .resource-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .resource-card a {
+            color: white;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .resource-card a:hover {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .tips-section {
+            background: white;
+            padding: 80px 20px;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .tip-card {
+            padding: 30px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tip-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--gradient);
+        }
+
+        .tip-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: rgba(0, 0, 0, 0.1);
+            position: absolute;
+            top: 10px;
+            right: 20px;
+        }
+
+        .tip-card h4 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tip-card p {
+            color: #444;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section {
+            background: var(--gradient);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveGrid 20s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            0% {
+                transform: translate(0, 0);
+            }
+
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 30px;
+        }
+
+        .checkmark-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 50px auto;
+            text-align: left;
+        }
+
+        .checkmark-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+        }
+
+        .checkmark {
+            background: var(--accent);
+            color: var(--primary);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .job-roles {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .job-role {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .job-role:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer p {
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 80px 20px 60px;
+            }
+
+            .week-header {
+                flex-direction: column;
+            }
+
+            .week-number {
+                align-self: flex-start;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(-20px);
+            }
+        }
+
+        .scroll-indicator svg {
+            width: 30px;
+            height: 30px;
+            fill: white;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="hero">
+        <div class="container">
+            <h1>14-Week UX/UI Roadmap</h1>
+            <p class="subtitle">Complete beginner to job-ready designer with a professional portfolio, accessibility
+                knowledge, and developer collaboration skills</p>
+
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <div class="stat-number">14</div>
+                    <div class="stat-label">Weeks to Job-Ready</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Free Resources</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">Complete Case Study</div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24">
+                <path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z" />
+            </svg>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Weekly Breakdown</h2>
+                <p class="section-description">A structured path from complete beginner to job-ready UX/UI designer</p>
+            </div>
+
+            <div class="week-grid">
+                <!-- Week 1 -->
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-number">WEEK 1</div>
+                        <div class="week-info">
+                            <h3 class="week-title">What is UX? Understanding the Field</h3>
+                            <p class="week-goal">Goal: Understand UX, UI, product design, and workflows</p>
+                        </div>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">▶️ Watch</div>
+                        <ul class="content-list">
+                            <li><a href="https://www.youtube.com/playlist?list=PLxk9zj3EDi0WG8jU6-RI4GnL4l7Oz0Jhg"
+                                    target="_blank">AJ&Smart – UX for Beginners Playlist</a></li>
+                            <li>What Does a UX Designer Actually Do? (AJ&Smart)</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📝 Exercises</div>
+                        <ul class="content-list">
+                            <li>Write notes on: UX vs UI, usability, user problems</li>
+                            <li>Pick one app you love → list what makes it good UX</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📦 Portfolio Task</div>
+                        <ul class="content-list">
+                            <li>Create "My UX Learning Journal – Week 1"</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📚 Read</div>
+                        <ul class="content-list">
+                            <li><a href="https://roadmap.sh/ux-design" target="_blank">Roadmap.sh UX Design:
+                                    "Introduction" section</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Week 2 -->
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-number">WEEK 2</div>
+                        <div class="week-info">
+                            <h3 class="week-title">UX Process & Problem Solving</h3>
+                            <p class="week-goal">Goal: Understand the UX design process from problem → solution</p>
+                        </div>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">▶️ Watch</div>
+                        <ul class="content-list">
+                            <li>AJ&Smart: The Design Sprint Basics</li>
+                            <li><a href="https://www.youtube.com/c/nngroup/playlists" target="_blank">NNGroup: UX
+                                    Process, Research, User Needs</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📝 Exercises</div>
+                        <ul class="content-list">
+                            <li>Pick a problem to solve (ex: "improve a food-delivery app")</li>
+                            <li>Define: user goals, pain points, business goals</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📦 Portfolio Task</div>
+                        <ul class="content-list">
+                            <li>Create Problem Statement + User Personas</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📚 Read</div>
+                        <ul class="content-list">
+                            <li><a href="https://roadmap.sh/ux-design" target="_blank">Roadmap.sh: "UX Process" and
+                                    "User Research Basics"</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Week 3 -->
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-number">WEEK 3</div>
+                        <div class="week-info">
+                            <h3 class="week-title">Learn Figma (Beginner to Confident)</h3>
+                            <p class="week-goal">Goal: Start using Figma as your main tool</p>
+                        </div>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">▶️ Watch</div>
+                        <ul class="content-list">
+                            <li><a href="https://www.youtube.com/c/Mizko/videos" target="_blank">Mizko – Figma UI/UX
+                                    Design Tutorials</a></li>
+                            <li>"Figma Basics" (official Figma YouTube)</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📝 Exercises</div>
+                        <ul class="content-list">
+                            <li>Create a mobile frame</li>
+                            <li>Draw basic shapes & text</li>
+                            <li>Use auto-layout</li>
+                            <li>Make simple buttons & components</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📦 Portfolio Task</div>
+                        <ul class="content-list">
+                            <li>Create a simple UI Kit: buttons, text styles, color styles</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Week 4 -->
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-number">WEEK 4</div>
+                        <div class="week-info">
+                            <h3 class="week-title">Wireframing & User Flows</h3>
+                            <p class="week-goal">Goal: Learn low-fidelity design, structure, and flows</p>
+                        </div>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">▶️ Watch</div>
+                        <ul class="content-list">
+                            <li>DesignCourse: Wireframing Tutorials</li>
+                            <li>NNGroup: User Flows + Information Architecture</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📝 Exercises</div>
+                        <ul class="content-list">
+                            <li>Create user flows for your app idea from Week 2</li>
+                            <li>Create low-fidelity wireframes (no colors, no visuals)</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📦 Portfolio Task</div>
+                        <ul class="content-list">
+                            <li>Add User Flows + Wireframes to your case study</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📚 Read</div>
+                        <ul class="content-list">
+                            <li><a href="https://roadmap.sh/ux-design" target="_blank">Roadmap.sh: "Information
+                                    Architecture" and "User Flows"</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Week 5 -->
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-number">WEEK 5</div>
+                        <div class="week-info">
+                            <h3 class="week-title">UI Design Fundamentals</h3>
+                            <p class="week-goal">Goal: Learn what makes UI look professional (Color, Layout, Typography)
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">▶️ Watch</div>
+                        <ul class="content-list">
+                            <li><a href="https://www.youtube.com/c/DesignCourse/videos" target="_blank">DesignCourse –
+                                    UI Fundamentals</a></li>
+                            <li><a href="https://www.youtube.com/c/FluxAcademy/videos" target="_blank">Flux Academy –
+                                    Modern UI Tips</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📝 Exercises</div>
+                        <ul class="content-list">
+                            <li>Recreate 2–3 real app screens in Figma (practice!)</li>
+                            <li>Use grids, spacing, alignment, visual hierarchy</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📦 Portfolio Task</div>
+                        <ul class="content-list">
+                            <li>Create your first polished UI screens</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📚 Read</div>
+                        <ul class="content-list">
+                            <li>Refactoring UI (free tips section) or buy the book</li>
+                            <li><a href="https://roadmap.sh/ux-design" target="_blank">Roadmap.sh: "Visual Design
+                                    Principles"</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Week 6 -->
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-number">WEEK 6</div>
+                        <div class="week-info">
+                            <h3 class="week-title">Accessibility Fundamentals (A11y)</h3>
+                            <p class="week-goal">Goal: Learn to design for everyone</p>
+                        </div>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">▶️ Watch</div>
+                        <ul class="content-list">
+                            <li>"Accessibility for Designers" – Google Design</li>
+                            <li>NNGroup: Accessibility Basics</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📝 Exercises</div>
+                        <ul class="content-list">
+                            <li>Check color contrast using WebAIM Contrast Checker</li>
+                            <li>Learn WCAG AA standards (text size, contrast ratios)</li>
+                            <li>Review your Week 5 screens for accessibility issues</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📦 Portfolio Task</div>
+                        <ul class="content-list">
+                            <li>Update your UI screens with accessibility fixes</li>
+                            <li>Add accessibility notes to your case study</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📚 Read</div>
+                        <ul class="content-list">
+                            <li><a href="https://www.a11yproject.com/checklist/" target="_blank">A11y Project
+                                    Checklist</a></li>
+                            <li><a href="https://roadmap.sh/ux-design" target="_blank">Roadmap.sh: "Accessibility"</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h4>💡 Why Accessibility Matters</h4>
+                        <p>Accessibility is non-negotiable for 2024/2025 roles. It separates good designers from great
+                            ones and shows you understand inclusive design principles.</p>
+                    </div>
+                </div>
+
+                <!-- Week 7 -->
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-number">WEEK 7</div>
+                        <div class="week-info">
+                            <h3 class="week-title">Components, Design Systems, & Responsiveness</h3>
+                            <p class="week-goal">Goal: Learn scalable design</p>
+                        </div>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">▶️ Watch</div>
+                        <ul class="content-list">
+                            <li>Figma Component Basics (Figma YouTube)</li>
+                            <li>Mizko – Components, Variants & Design Systems</li>
+                            <li>"What is a Design System?" – Figma</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📝 Exercises</div>
+                        <ul class="content-list">
+                            <li>Create components: buttons, inputs, navbars</li>
+                            <li>Build variants (hover, active, disabled states)</li>
+                            <li>Make your designs responsive (mobile, tablet, desktop)</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📦 Portfolio Task</div>
+                        <ul class="content-list">
+                            <li>Build a mini design system with tokens (colors, spacing, typography)</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📚 Study</div>
+                        <ul class="content-list">
+                            <li><a href="https://material.io/design" target="_blank">Material Design</a> or <a
+                                    href="https://polaris.shopify.com/" target="_blank">Shopify Polaris</a> – See how
+                                real design systems work</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Week 8 -->
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-number">WEEK 8</div>
+                        <div class="week-info">
+                            <h3 class="week-title">Design Systems Deep-Dive</h3>
+                            <p class="week-goal">Goal: Understand design tokens and component architecture</p>
+                        </div>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">▶️ Watch</div>
+                        <ul class="content-list">
+                            <li>"Design Tokens Explained" – Figma</li>
+                            <li>"Atomic Design Methodology" – Brad Frost</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📝 Exercises</div>
+                        <ul class="content-list">
+                            <li>Study 2 real design systems (Material, Carbon, GitHub Primer)</li>
+                            <li>Create a spacing scale (4px, 8px, 16px, 24px, 32px...)</li>
+                            <li>Define typography scale (headings, body, captions)</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📦 Portfolio Task</div>
+                        <ul class="content-list">
+                            <li>Refine your design system from Week 7</li>
+                            <li>Document how to use each component</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📚 Read</div>
+                        <ul class="content-list">
+                            <li><a href="https://roadmap.sh/ux-design" target="_blank">Roadmap.sh: "Design Systems"</a>
+                            </li>
+                            <li><a href="https://atomicdesign.bradfrost.com/" target="_blank">Atomic Design by Brad
+                                    Frost</a> (free online)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Week 9 -->
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-number">WEEK 9</div>
+                        <div class="week-info">
+                            <h3 class="week-title">Prototyping & Interaction</h3>
+                            <p class="week-goal">Goal: Make your designs clickable and interactive</p>
+                        </div>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">▶️ Watch</div>
+                        <ul class="content-list">
+                            <li>Figma Prototyping Tutorials (official Figma)</li>
+                            <li>DesignCourse – Interactive Prototype Examples</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📝 Exercises</div>
+                        <ul class="content-list">
+                            <li>Create transitions between screens</li>
+                            <li>Build a basic user flow (sign-in → home → detail page)</li>
+                            <li>Add micro-interactions (hover states, loading states)</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📦 Portfolio Task</div>
+                        <ul class="content-list">
+                            <li>Export your interactive prototype link</li>
+                            <li>Add error states and edge cases</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Week 10 -->
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-number">WEEK 10</div>
+                        <div class="week-info">
+                            <h3 class="week-title">UX Research & Usability Testing</h3>
+                            <p class="week-goal">Goal: Learn how real UX designers conduct research</p>
+                        </div>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">▶️ Watch</div>
+                        <ul class="content-list">
+                            <li>NNGroup – Usability Testing Basics</li>
+                            <li>AJ&Smart – User Research Simplified</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📝 Exercises</div>
+                        <ul class="content-list">
+                            <li>Ask 3–5 friends to test your prototype</li>
+                            <li>Document findings (pains, confusions, suggestions)</li>
+                            <li>Iterate on your designs based on feedback</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📦 Portfolio Task</div>
+                        <ul class="content-list">
+                            <li>Add a Usability Testing Report to your case study</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📚 Read</div>
+                        <ul class="content-list">
+                            <li><a href="https://roadmap.sh/ux-design" target="_blank">Roadmap.sh: "User Research" and
+                                    "Usability Testing"</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Week 11 -->
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-number">WEEK 11</div>
+                        <div class="week-info">
+                            <h3 class="week-title">Design for Developers (Handoff & Collaboration)</h3>
+                            <p class="week-goal">Goal: Learn how designs become code</p>
+                        </div>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">▶️ Watch</div>
+                        <ul class="content-list">
+                            <li>"Figma Dev Mode Explained" (Figma YouTube)</li>
+                            <li>"Design Handoff Best Practices" – DesignCourse</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📝 Exercises</div>
+                        <ul class="content-list">
+                            <li>Learn basic HTML structure (divs, buttons, inputs)</li>
+                            <li>Understand responsive units (px, rem, %, vh/vw)</li>
+                            <li>Practice writing design specs/annotations</li>
+                            <li>Learn about component states (default, hover, active, disabled, loading, error)</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📦 Portfolio Task</div>
+                        <ul class="content-list">
+                            <li>Add handoff notes to your Figma file</li>
+                            <li>Write a "Developer Handoff Guide" for your project</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📚 Read</div>
+                        <ul class="content-list">
+                            <li><a href="https://lawsofux.com" target="_blank">Laws of UX</a></li>
+                            <li>Basic HTML/CSS tutorials (freeCodeCamp intro)</li>
+                        </ul>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h4>💡 Why This Matters</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li>→ Designers who understand technical constraints get hired faster</li>
+                            <li>→ You'll communicate better with developers</li>
+                            <li>→ Your designs will be more practical and buildable</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Week 12 -->
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-number">WEEK 12</div>
+                        <div class="week-info">
+                            <h3 class="week-title">Advanced UI: Visual Polish</h3>
+                            <p class="week-goal">Goal: Make your designs stand out</p>
+                        </div>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">▶️ Watch</div>
+                        <ul class="content-list">
+                            <li>Flux Academy – Modern UI Techniques</li>
+                            <li>Mizko – High Fidelity UI Tips</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📝 Exercises</div>
+                        <ul class="content-list">
+                            <li>Improve spacing and consistency</li>
+                            <li>Use proper typography hierarchy</li>
+                            <li>Add shadows, borders, and subtle effects</li>
+                            <li>Ensure all interactive elements have clear states</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📦 Portfolio Task</div>
+                        <ul class="content-list">
+                            <li>Finalize high-fidelity screens with polish</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Week 13 -->
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-number">WEEK 13</div>
+                        <div class="week-info">
+                            <h3 class="week-title">Build Full Case Study</h3>
+                            <p class="week-goal">Goal: Combine all work into a UX case study</p>
+                        </div>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📋 Include</div>
+                        <ul class="content-list">
+                            <li>1. Problem Statement</li>
+                            <li>2. User Research & Personas</li>
+                            <li>3. User Flows</li>
+                            <li>4. Wireframes</li>
+                            <li>5. UI Designs (with accessibility notes)</li>
+                            <li>6. Design System</li>
+                            <li>7. Interactive Prototype</li>
+                            <li>8. Usability Testing Insights</li>
+                            <li>9. Final Solution</li>
+                            <li>10. Developer Handoff Notes</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📝 Exercises</div>
+                        <ul class="content-list">
+                            <li>Use Notion, Behance, or Framer to structure your case study</li>
+                            <li>Tell a story: Problem → Research → Solution → Impact</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📦 Portfolio Task</div>
+                        <ul class="content-list">
+                            <li>Publish your first complete case study</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Week 14 -->
+                <div class="week-card">
+                    <div class="week-header">
+                        <div class="week-number">WEEK 14</div>
+                        <div class="week-info">
+                            <h3 class="week-title">Portfolio, Resume, LinkedIn & Interview Prep</h3>
+                            <p class="week-goal">Goal: Become job-ready</p>
+                        </div>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">▶️ Watch</div>
+                        <ul class="content-list">
+                            <li>Flux Academy – UX Portfolio Tips</li>
+                            <li>AJ&Smart – UX Career Advice</li>
+                            <li>"How to Present a UX Case Study" – YouTube</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📝 Tasks</div>
+                        <ul class="content-list">
+                            <li><strong>Create Portfolio Website:</strong> Use Behance, Notion, or build simple site
+                                (Framer, Webflow). Add your case study and write designer bio</li>
+                            <li><strong>Update Resume:</strong> Highlight: Figma, accessibility, design systems, user
+                                research. Add your project</li>
+                            <li><strong>Optimize LinkedIn:</strong> Update headline: "Junior UX/UI Designer". Add
+                                project with link. Connect with designers in your area</li>
+                            <li><strong>Interview Preparation:</strong> Practice presenting your case study (5-10 min
+                                version). Prepare answers for common questions</li>
+                        </ul>
+                    </div>
+
+                    <div class="highlight-box">
+                        <h4>🎯 Common Interview Questions</h4>
+                        <ul style="list-style: none; padding: 0;">
+                            <li>→ "Walk me through your design process"</li>
+                            <li>→ "How do you handle feedback?"</li>
+                            <li>→ "Tell me about a design challenge you faced"</li>
+                            <li>→ Practice whiteboard challenges (redesign X app)</li>
+                        </ul>
+                    </div>
+
+                    <div class="week-section">
+                        <div class="section-label">📦 Portfolio Task</div>
+                        <ul class="content-list">
+                            <li>Start applying to: Junior UX/UI Designer, Product Designer (entry-level), UX Intern
+                                roles</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="cta-section">
+        <div class="container cta-content">
+            <h2 class="cta-title">After 14 Weeks — You Are Job-Ready 🎉</h2>
+
+            <div class="checkmark-list">
+                <div class="checkmark-item">
+                    <span class="checkmark">✓</span>
+                    <span>1 full UX case study</span>
+                </div>
+                <div class="checkmark-item">
+                    <span class="checkmark">✓</span>
+                    <span>Design system with tokens</span>
+                </div>
+                <div class="checkmark-item">
+                    <span class="checkmark">✓</span>
+                    <span>Clickable, accessible prototype</span>
+                </div>
+                <div class="checkmark-item">
+                    <span class="checkmark">✓</span>
+                    <span>Portfolio website</span>
+                </div>
+                <div class="checkmark-item">
+                    <span class="checkmark">✓</span>
+                    <span>Figma mastery</span>
+                </div>
+                <div class="checkmark-item">
+                    <span class="checkmark">✓</span>
+                    <span>Research + testing knowledge</span>
+                </div>
+                <div class="checkmark-item">
+                    <span class="checkmark">✓</span>
+                    <span>Developer collaboration skills</span>
+                </div>
+                <div class="checkmark-item">
+                    <span class="checkmark">✓</span>
+                    <span>Interview preparation</span>
+                </div>
+            </div>
+
+            <h3 style="font-family: 'Playfair Display', serif; font-size: 2rem; margin: 50px 0 30px;">Apply For</h3>
+
+            <div class="job-roles">
+                <div class="job-role">Junior UX/UI Designer</div>
+                <div class="job-role">Product Designer (Entry-level)</div>
+                <div class="job-role">UX/UI Intern</div>
+                <div class="job-role">Visual Designer (Junior)</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="resources-section">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Essential Free Resources 📚</h2>
+
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <h3>Learning Platforms</h3>
+                    <ul>
+                        <li><a href="https://roadmap.sh/ux-design" target="_blank">Roadmap.sh UX Design</a></li>
+                        <li><a href="https://www.youtube.com/@figma" target="_blank">Figma YouTube Channel</a></li>
+                        <li><a href="https://www.nngroup.com/articles/" target="_blank">NNGroup Articles</a></li>
+                        <li><a href="https://lawsofux.com" target="_blank">Laws of UX</a></li>
+                    </ul>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Design Inspiration</h3>
+                    <ul>
+                        <li><a href="https://dribbble.com" target="_blank">Dribbble</a> (UI patterns)</li>
+                        <li><a href="https://mobbin.com" target="_blank">Mobbin</a> (mobile app designs)</li>
+                        <li><a href="https://land-book.com" target="_blank">Land-book</a> (web designs)</li>
+                    </ul>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Design Systems</h3>
+                    <ul>
+                        <li><a href="https://material.io/design" target="_blank">Material Design</a> (Google)</li>
+                        <li><a href="https://polaris.shopify.com" target="_blank">Polaris</a> (Shopify)</li>
+                        <li><a href="https://www.carbondesignsystem.com" target="_blank">Carbon</a> (IBM)</li>
+                        <li><a href="https://primer.style" target="_blank">Primer</a> (GitHub)</li>
+                    </ul>
+                </div>
+
+                <div class="resource-card">
+                    <h3>Essential Tools</h3>
+                    <ul>
+                        <li><a href="https://www.figma.com" target="_blank">Figma</a> (free)</li>
+                        <li><a href="https://www.notion.so" target="_blank">Notion</a> (case study docs)</li>
+                        <li><a href="https://webaim.org/resources/contrastchecker/" target="_blank">WebAIM Contrast
+                                Checker</a></li>
+                        <li><a href="https://coolors.co" target="_blank">Coolors.co</a> (color palettes)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tips-section">
+        <div class="container">
+            <h2 class="section-title">Pro Tips for Success 💡</h2>
+
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <span class="tip-number">1</span>
+                    <h4>Don't Skip Accessibility</h4>
+                    <p>It's what separates good designers from great ones. Accessibility knowledge is non-negotiable for
+                        2024/2025 design roles.</p>
+                </div>
+
+                <div class="tip-card">
+                    <span class="tip-number">2</span>
+                    <h4>Show Your Process</h4>
+                    <p>Recruiters want to see how you think, not just pretty screens. Document your decisions, research,
+                        and iterations.</p>
+                </div>
+
+                <div class="tip-card">
+                    <span class="tip-number">3</span>
+                    <h4>Learn Designer Language</h4>
+                    <p>Use terms like "user pain points," "user flow," "edge cases," and "usability testing" to
+                        communicate professionally.</p>
+                </div>
+
+                <div class="tip-card">
+                    <span class="tip-number">4</span>
+                    <h4>Join Design Communities</h4>
+                    <p>Engage with other designers on Dribbble, Behance, and Designer Hangout Slack. Get feedback and
+                        stay inspired.</p>
+                </div>
+
+                <div class="tip-card">
+                    <span class="tip-number">5</span>
+                    <h4>Get Feedback Early</h4>
+                    <p>Post work-in-progress in communities. Early feedback prevents you from going too far in the wrong
+                        direction.</p>
+                </div>
+
+                <div class="tip-card">
+                    <span class="tip-number">6</span>
+                    <h4>Understand Developer Constraints</h4>
+                    <p>Designers who know how designs become code get hired faster. Learn basic HTML/CSS and design
+                        handoff practices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>14-Week UX/UI Roadmap | From Beginner to Job-Ready Designer</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">Follow <a href="https://roadmap.sh/ux-design"
+                    target="_blank" style="color: var(--accent); text-decoration: none;">roadmap.sh</a> alongside this
+                plan for comprehensive learning</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.week-card').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = `all 0.6s ease ${index * 0.1}s`;
+            observer.observe(card);
+        });
+    </script>
+</body>
+
+</html>
